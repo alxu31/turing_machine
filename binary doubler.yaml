@@ -1,0 +1,18 @@
+name: binary doubler
+source code: |
+  input: '111'
+  blank: ' '
+  start state: right
+  table:
+    right:
+      [1,0]: R
+      ' '  : {write: 0, L: carry}
+    carry:
+      [1,0]: {L}
+      ' ': {R: done}
+    done:
+
+positions:
+  right: {x: 230, y: 250}
+  carry: {x: 400, y: 250}
+  done: {x: 570, y: 250}

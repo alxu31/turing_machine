@@ -1,0 +1,25 @@
+name: unary doubler
+source code: |+
+  input: '11'
+  blank: '0'
+  start state: check
+  table:
+    check:
+      1: {write: 'X', L: new}
+      0: {L: final}
+      'X': {R: check}
+    new:
+      1: {L: new}
+      0: {write: 'X', R: check}
+      'X': {L: new}
+    final:
+      1: {L: final}
+      'X': {write: 1, L: final}
+      0: {L: done}
+    done:
+
+positions:
+  check: {x: 376.99, y: 167.14, fixed: false}
+  new: {x: 282.68, y: 272.06, fixed: false}
+  final: {x: 432.68, y: 299.1, fixed: false}
+  done: {x: 570, y: 250}
